@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>គណនាថ្លៃផ្ញើយានជំនិះ</title>
+    <!-- Google Font for Khmer (Kantumruy Pro / Battambang) -->
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Kantumruy Pro', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            max-width: 900px;
+            width: 100%;
+        }
+
+        /* Left Card - Form */
+        .card-form {
+            background-color: #ea8685;
+            padding: 30px 25px;
+            border-radius: 8px;
+            flex: 1;
+            min-width: 320px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .title {
+            color: #ffffff;
+            font-size: 22px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 25px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            color: #1a1a1a;
+            font-size: 16px;
+            font-weight: 600;
+            width: 40%;
+        }
+
+        .input-wrapper {
+            position: relative;
+            width: 60%;
+        }
+
+        .form-control {
+            width: 100%;
+            height: 42px;
+            padding: 8px 12px;
+            border: 2px solid #2d3436;
+            border-radius: 10px;
+            background-color: #ea8685;
+            color: #000;
+            font-size: 16px;
+            outline: none;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+        .form-control:focus {
+            background-color: #e57b7a;
+        }
+
+        /* Custom Dropdown Arrow */
+        .select-wrapper::after {
+            content: '▼';
+            font-size: 14px;
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+            color: #000;
+        }
+
+        /* Custom Clock Icon inside inputs */
+        .time-wrapper::after {
+            content: '🕒';
+            font-size: 14px;
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+            filter: grayscale(100%);
+        }
+
+        /* Currency symbols inside output fields */
+        .currency-symbol {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-weight: bold;
+            color: #000;
+            pointer-events: none;
+        }
+
+        .btn-submit {
+            width: 100%;
+            height: 45px;
+            background-color: #c0392b;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: background 0.2s;
+        }
+
+        .btn-submit:hover {
+            background-color: #a93226;
+        }
+
+        /* Right Card - Info / Rules */
+        .card-info {
+            background-color: #ea8685;
+            padding: 35px 30px;
+            border-radius: 8px;
+            flex: 1;
+            min-width: 320px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            color: #000000;
+        }
+
+        .info-section {
+            margin-bottom: 25px;
+        }
+
+        .info-section h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .info-section ul {
+            list-style: none;
+            padding-left: 15px;
+        }
+
+        .info-section li {
+            font-size: 16px;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+        }
+
+        .info-section li::before {
+            content: "+";
+            margin-right: 8px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Left Section: Form -->
+    <div class="card-form">
+        <h2 class="title">គណនាថ្លៃផ្ញើយានជំនិះ</h2>
+        
+        <form id="parkingForm">
+            <!-- Vehicle Type -->
+            <div class="form-group">
+                <label for="vehicleType">ជ្រើសរើស យានជំនិះ</label>
+                <div class="input-wrapper select-wrapper">
+                    <select id="vehicleType" class="form-control">
+                        <option value="car">ឡាន</option>
+                        <option value="moto">ម៉ូតូ</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Time In -->
+            <div class="form-group">
+                <label for="timeIn">ម៉ោងចូល</label>
+                <div class="input-wrapper time-wrapper">
+                    <input type="time" id="timeIn" class="form-control" required>
+                </div>
+            </div>
+
+            <!-- Time Out -->
+            <div class="form-group">
+                <label for="timeOut">ម៉ោងចេញ</label>
+                <div class="input-wrapper time-wrapper">
+                    <input type="time" id="timeOut" class="form-control" required>
+                </div>
+            </div>
+
+            <!-- Fee in Riel -->
+            <div class="form-group">
+                <label for="feeRiel">ថ្លៃផ្ញើ រៀល</label>
+                <div class="input-wrapper">
+                    <input type="text" id="feeRiel" class="form-control" readonly>
+                    <span class="currency-symbol">៛</span>
+                </div>
+            </div>
+
+            <!-- Fee in Dollar -->
+            <div class="form-group">
+                <label for="feeDollar">ថ្លៃផ្ញើ ដុល្លារ</label>
+                <div class="input-wrapper">
+                    <input type="text" id="feeDollar" class="form-control" readonly>
+                    <span class="currency-symbol">$</span>
+                </div>
+            </div>
+
+            <!-- Calculate Button -->
+            <button type="button" class="btn-submit" onclick="calculateFee()">គណនា</button>
+        </form>
+    </div>
+
+    <!-- Right Section: Info Rules -->
+    <div class="card-info">
+        <!-- Car Rules -->
+        <div class="info-section">
+            <h3>ឡាន</h3>
+            <ul>
+                <li>ប្រសិនបើផ្ញើ 8h &rArr; 1h = 500៛</li>
+                <li>តែបើលើស 8h &rArr; 1h = 1000៛</li>
+            </ul>
+        </div>
+
+        <!-- Moto Rules -->
+        <div class="info-section">
+            <h3>ម៉ូតូ</h3>
+            <ul>
+                <li>ប្រសិនបើផ្ញើ 8h &rArr; 1h = 200៛</li>
+                <li>តែបើលើស 8h &rArr; 1h = 300៛</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<script>
+    function calculateFee() {
+        const vehicleType = document.getElementById('vehicleType').value;
+        const timeInVal = document.getElementById('timeIn').value;
+        const timeOutVal = document.getElementById('timeOut').value;
+
+        if (!timeInVal || !timeOutVal) {
+            alert('សូមបញ្ចូលម៉ោងចូល និង ម៉ោងចេញ!');
+            return;
+        }
+
+        // Convert times to date objects to calculate difference
+        const [hIn, mIn] = timeInVal.split(':').map(Number);
+        const [hOut, mOut] = timeOutVal.split(':').map(Number);
+
+        let inMinutes = hIn * 60 + mIn;
+        let outMinutes = hOut * 60 + mOut;
+
+        // If time out is earlier than time in, assume next day (+24h)
+        if (outMinutes <= inMinutes) {
+            outMinutes += 24 * 60;
+        }
+
+        // Duration in hours (rounded up for partial hours)
+        const durationMinutes = outMinutes - inMinutes;
+        const hours = Math.ceil(durationMinutes / 60);
+
+        let ratePerHour = 0;
+
+        if (vehicleType === 'car') {
+            ratePerHour = (hours <= 8) ? 500 : 1000;
+        } else if (vehicleType === 'moto') {
+            ratePerHour = (hours <= 8) ? 200 : 300;
+        }
+
+        const totalRiel = hours * ratePerHour;
+        const totalDollar = (totalRiel / 4000).toFixed(2); // Standard rate: 4000 KHR = 1 USD
+
+        document.getElementById('feeRiel').value = totalRiel.toLocaleString();
+        document.getElementById('feeDollar').value = totalDollar;
+    }
+</script>
+
+</body>
+</html>
